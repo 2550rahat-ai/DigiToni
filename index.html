@@ -18,12 +18,14 @@
 
     body {
       font-family: 'Inter', sans-serif;
-      background: #fefefe;
-      color: #111;
+      background: var(--bg-body);
+      color: var(--text-primary);
       scroll-behavior: smooth;
       line-height: 1.5;
+      transition: background 0.3s ease, color 0.2s ease;
     }
 
+    /* Light mode (default) */
     :root {
       --primary: #0a2b3e;
       --primary-dark: #051e2c;
@@ -33,8 +35,32 @@
       --card-white: #ffffff;
       --border-light: #eef2f6;
       --text-muted: #4a5568;
-      --facebook: #1877f2;
-      --linkedin: #0a66c2;
+      --text-primary: #111827;
+      --bg-body: #fefefe;
+      --nav-bg: rgba(255,255,255,0.92);
+      --shadow-sm: 0 12px 28px -8px rgba(0, 0, 0, 0.05);
+      --card-border: #eef2f6;
+      --footer-border: #eef2f6;
+      --social-hover: #f0f2f5;
+    }
+
+    /* Dark mode */
+    body.dark {
+      --primary: #1e4a6e;
+      --primary-dark: #0f3a55;
+      --accent: #f5a623;
+      --accent-hover: #ffb743;
+      --gray-bg: #1e293b;
+      --card-white: #1e293b;
+      --border-light: #2d3a4e;
+      --text-muted: #9ca3af;
+      --text-primary: #f1f5f9;
+      --bg-body: #0f172a;
+      --nav-bg: rgba(15, 23, 42, 0.95);
+      --shadow-sm: 0 12px 28px -8px rgba(0,0,0,0.3);
+      --card-border: #2d3a4e;
+      --footer-border: #2d3a4e;
+      --social-hover: #334155;
     }
 
     .container {
@@ -43,12 +69,22 @@
       padding: 0 32px;
     }
 
-    /* navbar */
+    /* Sticky header with backdrop */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      transition: all 0.2s;
+    }
+
     .navbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 24px 0;
+      padding: 18px 0;
       flex-wrap: wrap;
       gap: 20px;
     }
@@ -57,7 +93,7 @@
       font-size: 1.8rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #0a2b3e 0%, #1c4e6e 100%);
+      background: linear-gradient(135deg, var(--primary) 0%, #2c6e9e 100%);
       background-clip: text;
       -webkit-background-clip: text;
       color: transparent;
@@ -77,13 +113,32 @@
 
     .nav-links a {
       text-decoration: none;
-      font-weight: 500;
-      color: #1a2c3e;
+      font-weight: 600;
+      color: var(--text-primary);
       transition: color 0.2s;
+      font-size: 1rem;
     }
 
     .nav-links a:hover {
       color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: var(--card-white);
+      border: 1px solid var(--border-light);
+      border-radius: 40px;
+      padding: 8px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      transition: 0.2s;
+      color: var(--text-primary);
+    }
+
+    .theme-toggle i {
+      font-size: 1rem;
     }
 
     .btn-outline {
@@ -96,7 +151,10 @@
       cursor: pointer;
       color: var(--primary);
     }
-
+    body.dark .btn-outline {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
     .btn-outline:hover {
       background: var(--primary);
       color: white;
@@ -109,7 +167,6 @@
       padding: 12px 28px;
       border-radius: 40px;
       font-weight: 600;
-      font-size: 0.95rem;
       cursor: pointer;
       transition: all 0.2s ease;
       display: inline-flex;
@@ -119,7 +176,7 @@
 
     .btn-primary:hover {
       background: var(--primary-dark);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
     }
 
     .btn-accent {
@@ -132,17 +189,15 @@
       cursor: pointer;
       transition: 0.2s;
     }
-
     .btn-accent:hover {
       background: var(--accent-hover);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
     }
 
-    /* hero */
+    /* Hero */
     .hero {
-      padding: 60px 0 80px 0;
+      padding: 70px 0 80px 0;
     }
-
     .hero-grid {
       display: flex;
       flex-wrap: wrap;
@@ -150,192 +205,112 @@
       gap: 48px;
       justify-content: space-between;
     }
-
     .hero-content {
       flex: 1;
-      min-width: 280px;
     }
-
     .hero-badge {
-      background: #eef2ff;
+      background: var(--gray-bg);
       display: inline-block;
       padding: 6px 14px;
       border-radius: 40px;
       font-size: 0.85rem;
       font-weight: 600;
-      color: var(--primary);
+      color: var(--accent);
       margin-bottom: 24px;
     }
-
     .hero-content h1 {
       font-size: 3.5rem;
       font-weight: 800;
       line-height: 1.2;
-      letter-spacing: -0.02em;
       margin-bottom: 20px;
     }
-
     .hero-highlight {
       color: var(--accent);
       border-bottom: 3px solid var(--accent);
-      display: inline-block;
     }
-
     .hero-desc {
       font-size: 1.2rem;
       color: var(--text-muted);
-      max-width: 550px;
       margin-bottom: 32px;
     }
 
-    .hero-buttons {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .hero-visual {
-      flex: 1;
-      background: linear-gradient(145deg, #eef2fa, #ffffff);
-      border-radius: 48px;
-      padding: 20px;
-      text-align: center;
-      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.05);
-    }
-
-    .stat-badge {
-      display: flex;
-      justify-content: center;
-      gap: 28px;
-      margin-top: 20px;
-      font-weight: 600;
-    }
-
-    /* services */
+    /* sections */
     .section {
       padding: 80px 0;
     }
-
     .section-title {
       text-align: center;
       font-size: 2.3rem;
       font-weight: 800;
       margin-bottom: 16px;
     }
-
     .section-sub {
       text-align: center;
       color: var(--text-muted);
       max-width: 640px;
       margin: 0 auto 56px auto;
-      font-size: 1.1rem;
     }
-
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 32px;
     }
-
     .service-card {
       background: var(--card-white);
       border-radius: 28px;
       padding: 32px 24px;
-      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.05);
-      transition: all 0.25s ease;
-      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid var(--card-border);
       text-align: center;
     }
-
     .service-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 24px 40px -12px rgba(0,0,0,0.12);
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 24px 40px -12px rgba(0,0,0,0.2);
+      border-color: var(--accent);
     }
-
     .service-icon {
       font-size: 2.8rem;
       color: var(--accent);
       margin-bottom: 20px;
     }
 
-    /* promise section */
+    /* promise */
     .promise-section {
       background: var(--gray-bg);
       border-radius: 48px;
       margin: 40px 0;
       padding: 64px 40px;
     }
-
     .promise-flex {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 48px;
+      align-items: center;
     }
-
-    .promise-text {
-      flex: 1.2;
-    }
-
-    .promise-text h2 {
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 20px;
-    }
-
-    .promise-list {
-      list-style: none;
-      margin-top: 28px;
-    }
-
     .promise-list li {
       margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 12px;
-      font-weight: 500;
     }
-
     .promise-list i {
       color: var(--accent);
-      font-size: 1.3rem;
     }
 
-    .promise-image {
-      flex: 0.8;
-      background: white;
-      padding: 32px;
-      border-radius: 36px;
-      text-align: center;
-      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.05);
-    }
-
-    /* Social Connect Section - ATTRACTIVE CLIENT VISIBILITY  */
+    /* Social connect section */
     .social-spotlight {
       margin: 60px 0 40px;
     }
-
     .social-card-group {
-      background: linear-gradient(115deg, #ffffff 0%, #fef9ef 100%);
+      background: var(--card-white);
       border-radius: 56px;
       padding: 48px 32px;
-      border: 1px solid #ffe8cf;
-      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-sm);
       text-align: center;
+      transition: transform 0.2s;
     }
-
-    .social-spotlight h2 {
-      font-size: 1.9rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .social-spotlight p {
-      color: var(--text-muted);
-      max-width: 550px;
-      margin: 0 auto 32px auto;
-    }
-
     .social-links-showcase {
       display: flex;
       flex-wrap: wrap;
@@ -343,63 +318,30 @@
       gap: 28px;
       margin-top: 20px;
     }
-
     .social-btn {
       display: inline-flex;
       align-items: center;
       gap: 14px;
-      background: white;
-      padding: 16px 32px;
+      background: var(--bg-body);
+      padding: 14px 32px;
       border-radius: 100px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 1.1rem;
-      transition: all 0.25s ease;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.03);
-      border: 1px solid #eaeef5;
+      transition: all 0.25s;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
     }
-
     .social-btn i {
-      font-size: 1.8rem;
+      font-size: 1.6rem;
     }
-
-    .social-btn.facebook {
-      color: var(--facebook);
-      border-left: 5px solid var(--facebook);
-    }
-
-    .social-btn.linkedin {
-      color: var(--linkedin);
-      border-left: 5px solid var(--linkedin);
-    }
-
+    .social-btn.facebook i { color: #1877f2; }
+    .social-btn.linkedin i { color: #0a66c2; }
     .social-btn:hover {
       transform: translateY(-5px);
-      box-shadow: 0 16px 28px -8px rgba(0,0,0,0.15);
-      background: #ffffff;
+      background: var(--social-hover);
     }
 
-    .social-btn.facebook:hover {
-      background: #f0f6ff;
-      border-color: var(--facebook);
-    }
-
-    .social-btn.linkedin:hover {
-      background: #eef4fc;
-      border-color: var(--linkedin);
-    }
-
-    .social-badge {
-      display: inline-block;
-      background: #eef2fa;
-      padding: 8px 20px;
-      border-radius: 40px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    /* cta form */
+    /* cta card */
     .cta-card {
       background: var(--primary);
       border-radius: 48px;
@@ -408,82 +350,72 @@
       color: white;
       margin: 40px 0;
     }
-
     .cta-form {
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
       gap: 16px;
+      flex-wrap: wrap;
       margin-top: 32px;
       max-width: 550px;
       margin-left: auto;
       margin-right: auto;
     }
-
     .cta-form input {
       flex: 1;
       padding: 14px 20px;
       border-radius: 60px;
       border: none;
-      font-size: 1rem;
       font-family: inherit;
       outline: none;
     }
 
-    /* footer */
     footer {
-      border-top: 1px solid var(--border-light);
+      border-top: 1px solid var(--footer-border);
       padding: 48px 0 32px;
       margin-top: 40px;
     }
-
     .footer-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 32px;
-      margin-bottom: 32px;
     }
 
-    .social-icons {
-      display: flex;
-      gap: 20px;
-      font-size: 1.4rem;
+    /* animations */
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .animate-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .social-icons a {
-      color: var(--primary);
-      transition: 0.2s;
-    }
-
-    .social-icons a:hover {
-      color: var(--accent);
-    }
-
-    .copyright {
-      text-align: center;
-      color: #6c7a8e;
-      font-size: 0.85rem;
-    }
-
+    /* mobile */
     .mobile-menu-toggle {
       display: none;
       font-size: 1.8rem;
       cursor: pointer;
       background: none;
       border: none;
+      color: var(--text-primary);
     }
-
     @media (max-width: 850px) {
       .nav-links {
         display: none;
         flex-direction: column;
         width: 100%;
-        background: white;
+        background: var(--card-white);
         padding: 20px;
         border-radius: 28px;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
         gap: 16px;
+        box-shadow: var(--shadow-sm);
+        margin-top: 8px;
       }
       .nav-links.active {
         display: flex;
@@ -491,295 +423,256 @@
       .mobile-menu-toggle {
         display: block;
       }
-      .hero-content h1 {
-        font-size: 2.4rem;
-      }
-      .social-btn {
-        padding: 12px 24px;
-        font-size: 1rem;
-      }
-      .container {
-        padding: 0 24px;
-      }
-    }
-
-    @keyframes fadeUp {
-      0% { opacity: 0; transform: translateY(20px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    .fade-up {
-      animation: fadeUp 0.6s ease forwards;
+      .hero-content h1 { font-size: 2.4rem; }
+      .container { padding: 0 20px; }
+      .navbar { flex-wrap: wrap; }
     }
   </style>
 </head>
 <body>
-
-<div class="container">
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="logo">Digit<span>oni</span></div>
-    <button class="mobile-menu-toggle" id="menuToggle" aria-label="Menu">
-      <i class="fas fa-bars"></i>
-    </button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#">Home</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#promise">Our Approach</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><button class="btn-outline" id="ctaNavBtn">Let’s talk</button></li>
-    </ul>
-  </nav>
-
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-grid">
-      <div class="hero-content">
-        <div class="hero-badge"><i class="fas fa-rocket"></i> Launch day — built for real growth</div>
-        <h1>Digital marketing.<br> 
-        <span class="hero-highlight">No confusion.</span> No jargon.</h1>
-        <p class="hero-desc">Digitoni is here — a digital agency built for businesses that want to grow online without overpriced promises. Just real work, real results.</p>
-        <div class="hero-buttons">
-          <button class="btn-primary" id="heroCta">Start growing <i class="fas fa-arrow-right"></i></button>
-          <button class="btn-accent" id="learnMoreBtn">Explore services</button>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <i class="fas fa-chart-line" style="font-size: 3rem;"></i>
-        <i class="fas fa-code" style="font-size: 3rem; margin: 0 8px;"></i>
-        <i class="fas fa-bullhorn" style="font-size: 3rem;"></i>
-        <div class="stat-badge">
-          <span><i class="fas fa-check-circle"></i> 120+ campaigns</span>
-          <span><i class="fas fa-tachometer-alt"></i> 3.8x ROI</span>
-        </div>
-        <p style="margin-top: 18px; font-weight: 500;">We take the hard parts off your plate</p>
-      </div>
+  <!-- Sticky Header with Navigation -->
+  <div class="sticky-header">
+    <div class="container">
+      <nav class="navbar">
+        <div class="logo">Digit<span>oni</span></div>
+        <button class="mobile-menu-toggle" id="menuToggle" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#promise">Approach</a></li>
+          <li><a href="#connect">Community</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button class="theme-toggle" id="darkModeToggle"><i class="fas fa-moon"></i> <span>Night View</span></button></li>
+          <li><button class="btn-outline" id="ctaNavBtn">Let’s talk</button></li>
+        </ul>
+      </nav>
     </div>
-  </section>
+  </div>
 
-  <!-- Services Section -->
-  <section id="services" class="section">
-    <h2 class="section-title">What we actually do</h2>
-    <p class="section-sub">Digital marketing, web development, IT services, and everything in between — without fluff.</p>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-chart-simple"></i></div>
-        <h3>Digital Marketing</h3>
-        <p>SEO, social media, PPC & content strategy that drives real traffic & conversions. Data-first, creative-driven.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
-        <h3>Web Development</h3>
-        <p>Modern, lightning-fast websites & custom web apps. UX-focused development that turns visitors into customers.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-server"></i></div>
-        <h3>IT Services</h3>
-        <p>Infrastructure, support & automation. Secure, reliable tech solutions so your business never slows down.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-chart-line"></i></div>
-        <h3>Growth Analytics</h3>
-        <p>Actionable insights, dashboards & performance tracking. No vanity metrics — just what moves the needle.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Promise / About -->
-  <section id="promise">
-    <div class="promise-section">
-      <div class="promise-flex">
-        <div class="promise-text">
-          <h2>We don’t sell dreams.<br>We remove roadblocks.</h2>
-          <p style="font-size: 1.1rem; margin-bottom: 12px;">No corporate talk. No overpriced promises. Just real work, tangible growth.</p>
-          <ul class="promise-list">
-            <li><i class="fas fa-hand-sparkles"></i> Transparent strategies — clear roadmap</li>
-            <li><i class="fas fa-clock"></i> We handle the heavy lifting, you focus on your business</li>
-            <li><i class="fas fa-chart-line"></i> Results-driven campaigns, backed by data</li>
-            <li><i class="fas fa-users"></i> Dedicated support & human conversations</li>
-          </ul>
-          <button class="btn-primary" style="margin-top: 28px;" id="promiseCta">Work with us <i class="fas fa-rocket"></i></button>
-        </div>
-        <div class="promise-image">
-          <i class="fas fa-handshake" style="font-size: 3.5rem; color: var(--accent); margin-bottom: 12px; display: block;"></i>
-          <h3 style="font-weight: 700;">From day one</h3>
-          <p>“This is just the beginning — and we’re glad you’re here.”</p>
-          <div style="margin-top: 20px; background: #f1f5f9; border-radius: 40px; padding: 12px; font-size: 0.9rem;">
-            ✨ Follow along — it's going to be worth it 🚀
+  <main>
+    <!-- Hero section with id home -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content animate-on-scroll">
+            <div class="hero-badge"><i class="fas fa-rocket"></i> Launch day — built for real growth</div>
+            <h1>Digital marketing.<br> <span class="hero-highlight">No confusion.</span> No jargon.</h1>
+            <p class="hero-desc">Digitoni is here — a digital agency built for businesses that want to grow online without overpriced promises. Just real work, real results.</p>
+            <div class="hero-buttons">
+              <button class="btn-primary" id="heroCta">Start growing <i class="fas fa-arrow-right"></i></button>
+              <button class="btn-accent" id="learnMoreBtn">Explore services</button>
+            </div>
+          </div>
+          <div class="hero-visual animate-on-scroll" style="flex:1; background: var(--gray-bg); border-radius: 48px; padding: 30px; text-align:center;">
+            <i class="fas fa-chart-line" style="font-size: 3rem; margin:0 5px;"></i>
+            <i class="fas fa-code" style="font-size: 3rem; margin:0 5px;"></i>
+            <i class="fas fa-bullhorn" style="font-size: 3rem; margin:0 5px;"></i>
+            <div class="stat-badge" style="display: flex; justify-content: center; gap: 28px; margin-top: 20px;">
+              <span><i class="fas fa-check-circle"></i> 120+ campaigns</span>
+              <span><i class="fas fa-tachometer-alt"></i> 3.8x ROI</span>
+            </div>
+            <p style="margin-top: 18px; font-weight: 500;">We take the hard parts off your plate</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ========== NEW ATTRACTIVE SOCIAL SECTION (FACEBOOK & LINKEDIN) ========== -->
-  <div class="social-spotlight" id="socialConnect">
-    <div class="social-card-group">
-      <div class="social-badge">
-        <i class="fas fa-share-alt"></i> Connect with Digitoni
+    <!-- Services Section -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">What we actually do</h2>
+        <p class="section-sub animate-on-scroll">Digital marketing, web development, IT services, and everything in between — without fluff.</p>
+        <div class="services-grid">
+          <div class="service-card animate-on-scroll"><div class="service-icon"><i class="fas fa-chart-simple"></i></div><h3>Digital Marketing</h3><p>SEO, social media, PPC & content strategy that drives real traffic.</p></div>
+          <div class="service-card animate-on-scroll"><div class="service-icon"><i class="fas fa-laptop-code"></i></div><h3>Web Development</h3><p>Lightning-fast websites, custom apps, UX-focused development.</p></div>
+          <div class="service-card animate-on-scroll"><div class="service-icon"><i class="fas fa-server"></i></div><h3>IT Services</h3><p>Infrastructure, support & automation for seamless operations.</p></div>
+          <div class="service-card animate-on-scroll"><div class="service-icon"><i class="fas fa-chart-line"></i></div><h3>Growth Analytics</h3><p>Actionable insights, dashboards & performance that moves the needle.</p></div>
+        </div>
       </div>
-      <h2>Let’s stay connected beyond the website</h2>
-      <p>Follow our journey, behind‑the‑scenes insights, and digital marketing wins. Your growth starts with a single click.</p>
-      <div class="social-links-showcase">
-        <!-- Facebook Page Link -->
-        <a href="https://www.facebook.com/DigiToni.world" target="_blank" rel="noopener noreferrer" class="social-btn facebook">
-          <i class="fab fa-facebook-f"></i> 
-          <span>Facebook Page</span>
-          <i class="fas fa-external-link-alt" style="font-size: 0.8rem; opacity: 0.7;"></i>
-        </a>
-        <!-- LinkedIn Profile Link -->
-        <a href="https://www.linkedin.com/in/kawsar-islam-rayhan-3b66a6403" target="_blank" rel="noopener noreferrer" class="social-btn linkedin">
-          <i class="fab fa-linkedin-in"></i>
-          <span>LinkedIn (Kawsar)</span>
-          <i class="fas fa-external-link-alt" style="font-size: 0.8rem; opacity: 0.7;"></i>
-        </a>
-      </div>
-      <p style="margin-top: 32px; font-size: 0.9rem; color: #5b6e8c;">
-        <i class="fas fa-comment-dots"></i> Follow for daily tips, agency updates and exclusive offers.
-      </p>
-    </div>
-  </div>
+    </section>
 
-  <!-- Contact / CTA Form -->
-  <div id="contact">
-    <div class="cta-card">
-      <h3>Ready to grow without the confusion?</h3>
-      <p style="opacity: 0.9;">Let’s talk strategy. No pressure, just real conversation.</p>
-      <div class="cta-form">
-        <input type="email" id="emailInput" placeholder="Your best email" required>
-        <button class="btn-accent" id="submitContact">Let’s talk →</button>
+    <!-- Promise About -->
+    <section id="promise">
+      <div class="container">
+        <div class="promise-section animate-on-scroll">
+          <div class="promise-flex">
+            <div class="promise-text">
+              <h2>We don’t sell dreams.<br>We remove roadblocks.</h2>
+              <p style="font-size: 1.1rem;">No corporate talk. No overpriced promises. Just real work, tangible growth.</p>
+              <ul class="promise-list">
+                <li><i class="fas fa-hand-sparkles"></i> Transparent strategies — clear roadmap</li>
+                <li><i class="fas fa-clock"></i> We handle heavy lifting, you focus on your business</li>
+                <li><i class="fas fa-chart-line"></i> Results-driven campaigns, backed by data</li>
+                <li><i class="fas fa-users"></i> Dedicated support & human conversations</li>
+              </ul>
+              <button class="btn-primary" id="promiseCta" style="margin-top:24px;">Work with us <i class="fas fa-rocket"></i></button>
+            </div>
+            <div class="promise-image">
+              <i class="fas fa-handshake" style="font-size: 3rem; color: var(--accent);"></i>
+              <h3 style="margin-top: 10px;">From day one</h3>
+              <p>“This is just the beginning — and we’re glad you’re here.”</p>
+              <div style="margin-top: 20px; background: var(--border-light); border-radius: 40px; padding: 12px;">✨ Follow along — it's going to be worth it 🚀</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <small id="formFeedback" style="display: block; margin-top: 16px; opacity: 0.8;"></small>
-    </div>
-  </div>
+    </section>
 
-  <!-- Footer -->
+    <!-- Social Connect Section with FB + LinkedIn -->
+    <section id="connect">
+      <div class="container social-spotlight">
+        <div class="social-card-group animate-on-scroll">
+          <div class="social-badge" style="background: var(--gray-bg); display: inline-block; padding: 6px 18px; border-radius: 30px;"><i class="fas fa-share-alt"></i> Connect with Digitoni</div>
+          <h2 style="margin: 16px 0 8px;">Let’s stay connected beyond the website</h2>
+          <p>Follow our journey, insights, and digital marketing wins.</p>
+          <div class="social-links-showcase">
+            <a href="https://www.facebook.com/DigiToni.world" target="_blank" rel="noopener" class="social-btn facebook"><i class="fab fa-facebook-f"></i> Facebook Page <i class="fas fa-external-link-alt" style="font-size:0.8rem;"></i></a>
+            <a href="https://www.linkedin.com/in/kawsar-islam-rayhan-3b66a6403" target="_blank" rel="noopener" class="social-btn linkedin"><i class="fab fa-linkedin-in"></i> LinkedIn (Kawsar) <i class="fas fa-external-link-alt" style="font-size:0.8rem;"></i></a>
+          </div>
+          <p style="margin-top: 28px;"><i class="fas fa-comment-dots"></i> Follow for daily tips, agency updates and exclusive offers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact">
+      <div class="container">
+        <div class="cta-card animate-on-scroll">
+          <h3>Ready to grow without the confusion?</h3>
+          <p>Let’s talk strategy. No pressure, just real conversation.</p>
+          <div class="cta-form">
+            <input type="email" id="emailInput" placeholder="Your best email">
+            <button class="btn-accent" id="submitContact">Let’s talk →</button>
+          </div>
+          <small id="formFeedback" style="display:block; margin-top:16px;"></small>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer>
-    <div class="footer-grid">
-      <div>
-        <div class="logo" style="font-size: 1.8rem;">Digit<span>oni</span></div>
-        <p style="margin-top: 12px; max-width: 240px;">Digital agency built for genuine growth. No fluff, just results.</p>
-        <div class="social-icons" style="margin-top: 20px;">
-          <a href="https://www.facebook.com/DigiToni.world" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://www.linkedin.com/in/kawsar-islam-rayhan-3b66a6403" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        </div>
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="logo">Digit<span>oni</span></div><p style="margin-top:12px;">Digital agency for genuine growth. No fluff, just results.</p><div class="social-icons" style="display:flex; gap:16px; margin-top:16px;"><a href="https://www.facebook.com/DigiToni.world" target="_blank"><i class="fab fa-facebook-f"></i></a><a href="https://www.linkedin.com/in/kawsar-islam-rayhan-3b66a6403" target="_blank"><i class="fab fa-linkedin-in"></i></a></div></div>
+        <div><h4>Services</h4><ul style="list-style:none; margin-top:10px;"><li>Digital Marketing</li><li>Web Development</li><li>IT Consulting</li><li>Analytics</li></ul></div>
+        <div><h4>Company</h4><ul style="list-style:none;"><li>About Digitoni</li><li>Careers</li><li>Our mission</li></ul></div>
+        <div><h4>Connect</h4><p>hello@digitoni.com</p></div>
       </div>
-      <div>
-        <h4>Services</h4>
-        <ul style="list-style: none; margin-top: 10px;">
-          <li>Digital Marketing</li>
-          <li>Web Development</li>
-          <li>IT Consulting</li>
-          <li>Analytics & SEO</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul style="list-style: none; margin-top: 10px;">
-          <li>About Digitoni</li>
-          <li>Careers</li>
-          <li>Our mission</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Connect</h4>
-        <div class="social-icons" style="display: flex; gap: 16px;">
-          <a href="https://www.facebook.com/DigiToni.world" target="_blank"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://www.linkedin.com/in/kawsar-islam-rayhan-3b66a6403" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-        </div>
-        <p style="margin-top: 12px;">hello@digitoni.com</p>
-      </div>
-    </div>
-    <div class="copyright">
-      <p>© 2025 Digitoni — real work, real results. No overpriced promises. Follow us on Facebook & LinkedIn.</p>
+      <div class="copyright" style="text-align:center; margin-top:40px;"><p>© 2025 Digitoni — real work, real results. No overpriced promises.</p></div>
     </div>
   </footer>
-</div>
 
-<script>
-  // Mobile menu toggle
-  const menuToggle = document.getElementById('menuToggle');
-  const navLinks = document.getElementById('navLinks');
-  if (menuToggle) {
-    menuToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-    });
-  }
-
-  // Smooth scroll helpers
-  function smoothScroll(targetId) {
-    const element = document.querySelector(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  <script>
+    // Mobile toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
     }
-  }
 
-  document.getElementById('heroCta')?.addEventListener('click', () => smoothScroll('#contact'));
-  document.getElementById('learnMoreBtn')?.addEventListener('click', () => smoothScroll('#services'));
-  document.getElementById('promiseCta')?.addEventListener('click', () => smoothScroll('#contact'));
-  document.getElementById('ctaNavBtn')?.addEventListener('click', () => smoothScroll('#contact'));
-
-  // Contact form logic
-  const submitBtn = document.getElementById('submitContact');
-  const emailInput = document.getElementById('emailInput');
-  const formFeedback = document.getElementById('formFeedback');
-
-  function isValidEmail(email) {
-    return /^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/i.test(email);
-  }
-
-  if (submitBtn) {
-    submitBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const email = emailInput.value.trim();
-      if (!email) {
-        formFeedback.textContent = "📧 Please enter your email to start the conversation.";
-        formFeedback.style.color = "#ffe3b3";
-        return;
-      }
-      if (!isValidEmail(email)) {
-        formFeedback.textContent = "🔍 That doesn't look like a valid email. Try again?";
-        formFeedback.style.color = "#ffd966";
-        return;
-      }
-      formFeedback.innerHTML = "✓ Thanks! We'll reach out within 24h. No fluff, just real talk 🚀";
-      formFeedback.style.color = "#d4f1f9";
-      emailInput.value = "";
-      console.log(`Lead captured: ${email}`);
-      setTimeout(() => {
-        formFeedback.style.opacity = "0.7";
-      }, 3000);
-    });
-  }
-
-  // Fade-up scroll observer
-  const fadeElements = document.querySelectorAll('.service-card, .promise-section, .hero-content, .hero-visual, .cta-card, .social-card-group');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('fade-up');
-        observer.unobserve(entry.target);
+    // Smooth scroll for all anchor links + close mobile menu
+    document.querySelectorAll('.nav-links a, .btn-primary, .btn-accent, #ctaNavBtn, #heroCta, #learnMoreBtn, #promiseCta').forEach(btn => {
+      if (btn.tagName === 'A' && btn.getAttribute('href')?.startsWith('#')) {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = btn.getAttribute('href');
+          const target = document.querySelector(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            navLinks.classList.remove('active');
+          }
+        });
+      } else if (btn.id === 'heroCta' || btn.id === 'ctaNavBtn' || btn.id === 'promiseCta') {
+        btn.addEventListener('click', () => {
+          document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+          if (navLinks) navLinks.classList.remove('active');
+        });
+      } else if (btn.id === 'learnMoreBtn') {
+        btn.addEventListener('click', () => {
+          document.querySelector('#services').scrollIntoView({ behavior: 'smooth' });
+          if (navLinks) navLinks.classList.remove('active');
+        });
       }
     });
-  }, { threshold: 0.1 });
-  fadeElements.forEach(el => {
-    el.style.opacity = "0";
-    observer.observe(el);
-  });
-  document.querySelectorAll('.service-card, .promise-section, .hero-content, .hero-visual, .cta-card, .social-card-group').forEach(el => {
-    if (el.getBoundingClientRect().top < window.innerHeight - 100) {
-      el.classList.add('fade-up');
-      el.style.opacity = "1";
+
+    // Also make "Home" link scroll to hero
+    const homeLink = document.querySelector('.nav-links a[href="#home"]');
+    if (homeLink) {
+      homeLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelector('#home').scrollIntoView({ behavior: 'smooth' });
+        navLinks.classList.remove('active');
+      });
     }
-  });
 
-  const styleSheet = document.createElement("style");
-  styleSheet.textContent = `
-    .fade-up { opacity: 1 !important; }
-    .service-card, .promise-section, .hero-content, .hero-visual, .cta-card, .social-card-group { transition: opacity 0.2s ease; }
-  `;
-  document.head.appendChild(styleSheet);
-  console.log("🚀 Digitoni is live — Facebook & LinkedIn pages integrated for clients.");
-</script>
+    // Dark mode toggle (Night View)
+    const darkToggle = document.getElementById('darkModeToggle');
+    const body = document.body;
+    if (localStorage.getItem('darkMode') === 'enabled') {
+      body.classList.add('dark');
+      updateToggleIcon();
+    }
+    darkToggle.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      if (body.classList.contains('dark')) {
+        localStorage.setItem('darkMode', 'enabled');
+      } else {
+        localStorage.setItem('darkMode', 'disabled');
+      }
+      updateToggleIcon();
+    });
+    function updateToggleIcon() {
+      const icon = darkToggle.querySelector('i');
+      const span = darkToggle.querySelector('span');
+      if (body.classList.contains('dark')) {
+        icon.className = 'fas fa-sun';
+        span.innerText = ' Light Mode';
+      } else {
+        icon.className = 'fas fa-moon';
+        span.innerText = ' Night View';
+      }
+    }
+
+    // Contact form handling
+    const submitContact = document.getElementById('submitContact');
+    const emailInput = document.getElementById('emailInput');
+    const formFeedback = document.getElementById('formFeedback');
+    function isValidEmail(email) { return /^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/i.test(email); }
+    if (submitContact) {
+      submitContact.addEventListener('click', (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        if (!email) { formFeedback.textContent = "📧 Please enter your email."; formFeedback.style.color = "#f5a623"; return; }
+        if (!isValidEmail(email)) { formFeedback.textContent = "🔍 Valid email required."; formFeedback.style.color = "#f5a623"; return; }
+        formFeedback.innerHTML = "✓ Thanks! We'll reach out within 24h. 🚀";
+        formFeedback.style.color = "#a3e4d7";
+        emailInput.value = "";
+        setTimeout(() => { formFeedback.innerHTML = ""; }, 4000);
+      });
+    }
+
+    // Intersection Observer for animate on scroll
+    const animatedElements = document.querySelectorAll('.animate-on-scroll');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -20px 0px" });
+    animatedElements.forEach(el => observer.observe(el));
+
+    // Force reveal any visible already
+    window.addEventListener('load', () => {
+      animatedElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 80) el.classList.add('revealed');
+      });
+    });
+    console.log("Digitoni professional — persistent header, night mode, animations active.");
+  </script>
 </body>
 </html>
